@@ -1,0 +1,12 @@
+{
+  "name": "saasmo-saas-website-design",
+  "version": "1.0.0",
+  "description": "Saasmo — Modern High-Conversion SaaS Website Design & Autonomous Growth Intelligence Platform",
+  "scripts": {
+    "start": "node serve.js",
+    "dev": "node serve.js"
+  },
+  "keywords": ["saas", "saas-website", "landing-page", "ai-analytics", "ui-kit", "modern-ui"],
+  "author": "Antigravity",
+  "license": "MIT"
+}
