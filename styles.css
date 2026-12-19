@@ -1313,3 +1313,15 @@ input[type="range"]::-webkit-slider-thumb:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.fa-solid,.fa-brands{line-height:1}
+
+.fa-solid,.fa-brands{line-height:1}
+
+@media (max-width: 600px) {
+  .theme-switch-pill { display: none; }
+  .nav-cta-group { gap: 0.4rem; }
+  .nav-cta-group .btn-sm { padding: 0.5rem 0.75rem; font-size: 0.78rem; white-space: nowrap; }
+  .sandbox-tab-btn { white-space: normal; flex: 1 1 45%; }
+}
+@media (max-width: 600px) { .sandbox-nav { flex-wrap: wrap; } }

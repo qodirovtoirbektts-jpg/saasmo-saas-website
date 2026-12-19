@@ -1,28 +1,34 @@
-# SAASMO — Modern SaaS Website Design & AI Revenue Intelligence
+# Raqam
 
-An ultra-modern, high-conversion SaaS landing page and interactive platform design.
+Onlayn doʻkonlar uchun savdo tahlili xizmati sayti: Click va Payme toʻlovlari, qaytmay qolgan mijozlar, Telegramʼga kunlik hisobot.
 
-![Saasmo Preview](./assets/images/dashboard-mockup.jpg)
+Sayt: https://saasmo-saas-website.vercel.app
 
-## Features
-- **Modern Tech Aesthetic**: Glassmorphism, neon glows, cyber grid, Plus Jakarta Sans typography.
-- **Hero 3D Dashboard**: Live telemetry HUD pills for MRR, Churn Defense, and Upsell Radar.
-- **Bento Grid Features**: High-velocity architecture breakdown with AI network visualizations.
-- **Interactive Engine Sandbox**: Live telemetry terminal streaming and natural language queries.
-- **Interactive ROI & Churn Cost Calculator**: Instant MRR savings and payback period modeling.
-- **Interactive Pricing Matrix**: Monthly vs Annual (-25% discount) switcher.
-- **Integrations Ecosystem**: 1-click connectors for Stripe, Segment, Slack, Snowflake, and more.
-- **Theme Switcher**: Cyber Dark, Quantum Light, and Matrix Neon modes.
-- **Modals**: 1-on-1 VIP demo booking and 4K interactive video walkthrough.
+## Nimalar bor
 
-## How to Run Locally
-```bash
-node serve.js
-# Open http://localhost:4000
+- Interaktiv namoyish: bugungi voqealar, savol-javob, mijozlar guruhlari
+- Daromad kalkulyatori (mln soʻm)
+- Tariflar: oylik va yillik toʻlov
+- Savol-javob
+- Namoyishga yozilish oynasi
+
+## Ishga tushirish
+
+Oddiy HTML, CSS va JavaScript — yigʻish (build) shart emas. `index.html` faylini brauzerda oching yoki istalgan statik serverda ishga tushiring:
+
+```
+npx serve .
 ```
 
-## Vercel Deployment
-Pre-configured with `vercel.json` for zero-config serverless deployment:
-```bash
-npx vercel --prod
-```
+Ikonkalar: Font Awesome 6.5.2.
+
+## Suratlar
+
+Wikimedia Commonsʼdan, erkin litsenziyada:
+
+- [Carlos Muza kmuza](https://commons.wikimedia.org/wiki/File:Statistics_on_a_laptop_(Unsplash).jpg) — CC0
+- [The National Archives (UK)](https://commons.wikimedia.org/wiki/File:A_view_of_the_server_room_at_The_National_Archives.jpg) — CC BY 3.0
+
+## Eslatma
+
+Bu UI namunasi. Tashkilot nomi, odamlar, manzil, narxlar va fikrlar oʻylab topilgan, haqiqiy biznesga aloqasi yoʻq.

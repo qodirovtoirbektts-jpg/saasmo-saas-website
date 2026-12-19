@@ -1,16 +1,17 @@
 /**
- * SAASMO — Modern SaaS Website Design
- * Interactive Controller & Dynamic Calculations
+ * Raqam — onlayn doʻkonlar uchun savdo tahlili
+ * Narxlar, kalkulyator va namunaviy soʻrovlar
  */
 
 // State
 let isAnnualBilling = true;
 
 // Pricing Model
+const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0|,/g, ' ');
 const PRICING_DATA = {
-  starter: { monthly: 49, annual: 37 },
-  growth: { monthly: 149, annual: 112 },
-  enterprise: { monthly: 499, annual: 375 }
+  starter: { monthly: 290000, annual: 220000 },
+  growth: { monthly: 790000, annual: 590000 },
+  enterprise: { monthly: 2490000, annual: 1890000 }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -61,11 +62,11 @@ function initPricingToggle() {
 
 function updatePricingCards() {
   const mode = isAnnualBilling ? 'annual' : 'monthly';
-  const periodLabel = isAnnualBilling ? '/ month (billed annually)' : '/ month (billed monthly)';
+  const periodLabel = isAnnualBilling ? 'soʻm / oy (yillik toʻlovda)' : 'soʻm / oy';
 
-  document.getElementById('priceStarter').textContent = `$${PRICING_DATA.starter[mode]}`;
-  document.getElementById('priceGrowth').textContent = `$${PRICING_DATA.growth[mode]}`;
-  document.getElementById('priceEnterprise').textContent = `$${PRICING_DATA.enterprise[mode]}`;
+  document.getElementById('priceStarter').textContent = fmt(PRICING_DATA.starter[mode]);
+  document.getElementById('priceGrowth').textContent = fmt(PRICING_DATA.growth[mode]);
+  document.getElementById('priceEnterprise').textContent = fmt(PRICING_DATA.enterprise[mode]);
 
   document.querySelectorAll('.price-period').forEach(el => {
     el.textContent = periodLabel;
@@ -88,29 +89,29 @@ function initRoiCalculator() {
 }
 
 function calculateRoi() {
-  const mrr = parseFloat(document.getElementById('calcMrr').value) || 120000;
+  const mrr = parseFloat(document.getElementById('calcMrr').value) || 120;
   const churnRate = (parseFloat(document.getElementById('calcChurn').value) || 4.5) / 100;
   const teamSize = parseInt(document.getElementById('calcArpu').value, 10) || 15;
 
   // Update visual slider values
-  document.getElementById('valMrr').textContent = `$${mrr.toLocaleString()}`;
+  document.getElementById('valMrr').textContent = `${mrr} mln soʻm`;
   document.getElementById('valChurn').textContent = `${(churnRate * 100).toFixed(1)}%`;
-  document.getElementById('valArpu').textContent = `${teamSize} Seats`;
+  document.getElementById('valArpu').textContent = `${teamSize} ta xodim`;
 
-  // Financial model: Saasmo reduces churn by average 38%
-  const monthlyRevenueLostToChurn = mrr * churnRate;
+  // Taxmin: Raqam qaytmay qolgan mijozlar ulushini oʻrtacha 38% ga kamaytiradi
+  const monthlyRevenueLostToChurn = mrr * 1e6 * churnRate;
   const monthlySaved = monthlyRevenueLostToChurn * 0.38;
   const annualSaved = monthlySaved * 12;
 
-  // Saasmo annual cost (Growth plan $1,344/yr)
-  const annualSaasCost = 1344;
+  // Biznes tarifining yillik narxi
+  const annualSaasCost = PRICING_DATA.growth.annual * 12;
   const roiMultiplier = Math.round((annualSaved / annualSaasCost) * 10) / 10;
   const paybackDays = Math.max(1, Math.round((annualSaasCost / (monthlySaved / 30))));
 
-  document.getElementById('roiAnnualSaved').textContent = `$${Math.round(annualSaved).toLocaleString()}`;
-  document.getElementById('roiMonthlyRetained').textContent = `+$${Math.round(monthlySaved).toLocaleString()}/mo`;
-  document.getElementById('roiMultiplier').textContent = `${roiMultiplier}x ROI`;
-  document.getElementById('roiPayback').textContent = `${paybackDays} Days`;
+  document.getElementById('roiAnnualSaved').textContent = `${fmt(annualSaved)} soʻm`;
+  document.getElementById('roiMonthlyRetained').textContent = `+${fmt(monthlySaved)} soʻm / oy`;
+  document.getElementById('roiMultiplier').textContent = `${roiMultiplier} barobar`;
+  document.getElementById('roiPayback').textContent = `${paybackDays} kun`;
 }
 
 // Sandbox Feature Tabs
@@ -136,24 +137,30 @@ function initSandboxTabs() {
       if (!terminal) return;
 
       terminal.innerHTML = `
-        <span style="color: #6366f1;">> query:</span> "${prompt}"<br>
-        <span style="color: #10b981;">✔ [AI Copilot]:</span> Analyzing 48,290 telemetry events across Stripe, Segment, and Mixpanel...<br>
-        <span style="color: #00f0ff;">➜ Result:</span> 12 enterprise accounts identified with sudden usage drop. Automated webhook triggered: Slack #growth-alerts notified & personalized re-engagement sequence sent!
+        <span style="color: #6366f1;">> savol:</span> "${prompt}"<br>
+        <span style="color: #10b981;">✔ Raqam:</span> oxirgi 90 kundagi 4 820 ta buyurtma koʻrib chiqildi (Click, Payme, saytdagi savat).<br>
+        <span style="color: #00f0ff;">➜ Natija:</span> ${PROMPT_ANSWERS[prompt] || 'Javob tayyor.'}
       `;
-      showToast('AI Query executed in 42ms ⚡');
+      showToast('Hisobot tayyor');
     });
   });
 }
+
+const PROMPT_ANSWERS = {
+  'Bu oy qaysi mijozlar xarid qilmay qoʻydi?': '23 ta doimiy mijoz 45 kundan beri buyurtma bermagan. Ularning oʻrtacha cheki 410 000 soʻm. Roʻyxat Excel faylga tayyorlandi.',
+  'Qaysi reklama eng koʻp qayta xaridor olib keldi?': 'Instagram reklamasidan kelganlarning 18%, Telegram kanaldan kelganlarning 31% qayta xarid qilgan.',
+  'Toʻlov oʻtmay qolsa Telegramʼga xabar yubor': 'Sozlandi: toʻlov rad etilsa, doʻkon egasiga va menejerga Telegram orqali darhol xabar keladi.'
+};
 
 function initAiTerminalSimulation() {
   const terminal = document.getElementById('aiTerminalLive');
   if (!terminal) return;
 
   const events = [
-    "[TELEMETRY] Ingested 14,820 events/sec via Snowflake pipeline...",
-    "[PREDICTION] User @corp_tech upgraded to Enterprise Plan (+ $2,400 MRR)",
-    "[CHURN DEFENSE] Risk detected for Acme Corp. Auto-applied VIP Concierge tag.",
-    "[EXPANSION] 5 accounts reached 90% seat quota. Upsell email drafted."
+    "[BUYURTMA] Payme: 386 000 soʻm, Chilonzor — bugun 14-buyurtma",
+    "[QAYTGAN MIJOZ] Malika Y. 2 oydan keyin yana xarid qildi",
+    "[OGOHLANTIRISH] 23 ta doimiy mijoz 45 kundan beri xarid qilmadi",
+    "[TELEGRAM] Kechki hisobot doʻkon egasiga yuborildi"
   ];
 
   let idx = 0;
@@ -162,7 +169,7 @@ function initAiTerminalSimulation() {
     const line = document.createElement('div');
     line.style.color = '#38bdf8';
     line.style.fontSize = '0.85rem';
-    line.textContent = `⚡ ${events[idx % events.length]}`;
+    line.textContent = `${events[idx % events.length]}`;
     terminal.prepend(line);
     if (terminal.childNodes.length > 5) {
       terminal.removeChild(terminal.lastChild);
@@ -207,7 +214,7 @@ function initModals() {
       e.preventDefault();
       const input = heroForm.querySelector('input');
       const email = input ? input.value : '';
-      showToast(`Welcome! 14-Day Free Trial initiated for ${email} 🚀`);
+      showToast(`Rahmat! 14 kunlik bepul sinov ${email} uchun ochildi`);
       if (input) input.value = '';
     });
   }
@@ -218,7 +225,7 @@ function initModals() {
     demoForm.addEventListener('submit', (e) => {
       e.preventDefault();
       closeModals();
-      showToast('Live VIP Demo Confirmed! Calendar invite dispatched to your inbox. 📅');
+      showToast('Soʻrov qabul qilindi. Namoyish vaqtini kelishish uchun qoʻngʻiroq qilamiz.');
     });
   }
 
@@ -250,7 +257,7 @@ function showToast(message) {
     document.body.appendChild(toast);
   }
 
-  toast.innerHTML = `<span>✨</span> <span>${message}</span>`;
+  toast.innerHTML = `<span></span> <span>${message}</span>`;
   toast.classList.add('active');
 
   setTimeout(() => {
